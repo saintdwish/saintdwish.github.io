@@ -1,6 +1,6 @@
 {
-  "name": "AURION",
-  "short_name": "AURION",
+  "name": "Aurion",
+  "short_name": "Aurion",
   "description": "Smart Trading - Higher Probability",
   "start_url": "dashboard.html",
   "display": "standalone",
