@@ -180,6 +180,18 @@
     
     .close-modal { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; background: rgba(239, 68, 68, 0.2); color: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; }
     .back-modal { position: absolute; top: 12px; left: 12px; width: 30px; height: 30px; background: rgba(255, 255, 255, 0.1); color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20; }
+  
+    /* ===== MODE TAMPILAN (DESKTOP) ===== */
+    body.d { max-width: none !important; margin: 0 !important; padding-left: 236px; padding-right: 16px; padding-bottom: 30px; }
+    body.d > .relative.z-10 { max-width: 960px; margin: 0 auto; }
+    body.d #mainNavbar { top: 0 !important; bottom: 0 !important; left: 0 !important; width: 220px !important; max-width: 220px !important; justify-content: flex-start !important; align-items: stretch !important; }
+    body.d #mainNavbar nav { width: 100% !important; height: 100%; flex-direction: column !important; justify-content: flex-start !important; align-items: stretch !important; border-radius: 0 !important; border-width: 0 1px 0 0 !important; gap: 8px; padding: 20px 12px !important; }
+    body.d #mainNavbar nav > button { width: 100% !important; flex-direction: row !important; justify-content: flex-start !important; gap: 12px !important; padding: 10px 12px !important; border-radius: 12px; }
+    body.d #mainNavbar nav > button i { width: 22px; text-align: center; }
+    body.d #mainNavbar nav > button span { font-size: 12px !important; }
+    body.d #mainNavbar nav > div { width: 100% !important; height: auto !important; flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; gap: 12px; padding: 6px 12px; }
+    body.d #mainNavbar #nav-vip { position: static !important; width: 36px !important; height: 36px !important; flex-shrink: 0; }
+    body.d #mainNavbar nav > div > span { margin-top: 0 !important; padding-bottom: 0 !important; font-size: 12px !important; }
   </style>
 </head>
 <body class="max-w-md mx-auto relative min-h-screen">
@@ -840,6 +852,10 @@
           <div class="w-10 h-10 rounded-lg bg-[#78350f]/50 flex items-center justify-center shrink-0 border border-[#d97706]/30"><i class="fa-solid fa-lock text-neon-gold"></i></div>
           <span class="ml-4 text-sm font-medium text-white">Ubah Password</span>
         </button>
+        <button id="modeBtn" class="glass-card rounded-xl p-3 flex items-center w-full hover:bg-[#78350f]/30 transition group">
+          <div class="w-10 h-10 rounded-lg bg-[#78350f]/50 flex items-center justify-center shrink-0 border border-[#d97706]/30"><i class="fa-solid fa-desktop text-neon-gold"></i></div>
+          <span class="ml-4 text-sm font-medium text-white" id="modeLabel">Tampilan: Otomatis</span>
+        </button>
         <button onclick="openSubAkun('bantuan')" class="glass-card rounded-xl p-3 flex items-center w-full hover:bg-[#78350f]/30 transition group">
           <div class="w-10 h-10 rounded-lg bg-[#78350f]/50 flex items-center justify-center shrink-0 border border-[#d97706]/30"><i class="fa-solid fa-question text-neon-gold"></i></div>
           <span class="ml-4 text-sm font-medium text-white">Bantuan</span>
@@ -1131,6 +1147,25 @@
     }
     document.addEventListener('visibilitychange', function() { if (!document.hidden) recheckSession(); });
     setInterval(recheckSession, 120000);
+
+    // ==========================================
+    // MODE TAMPILAN: auto / desktop / mobile
+    // ==========================================
+    let viewMode = localStorage.getItem('amode') || 'auto';
+    function applyMode() {
+        const mobile = viewMode === 'm' || (viewMode === 'auto' && window.innerWidth < 900);
+        document.body.classList.toggle('d', !mobile);
+        document.body.classList.toggle('m', mobile);
+        const names = { auto: 'Otomatis', d: 'Desktop', m: 'Mobile' };
+        document.getElementById('modeLabel').textContent = 'Tampilan: ' + names[viewMode];
+    }
+    document.getElementById('modeBtn').addEventListener('click', function () {
+        viewMode = { auto: 'd', d: 'm', m: 'auto' }[viewMode];
+        localStorage.setItem('amode', viewMode);
+        applyMode();
+    });
+    window.addEventListener('resize', applyMode);
+    applyMode();
 
     // DAFTARKAN SERVICE WORKER UNTUK IOS PWA
     if ('serviceWorker' in navigator) {
