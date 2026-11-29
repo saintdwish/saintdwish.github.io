@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   
-  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   
@@ -192,6 +192,21 @@
     body.d #mainNavbar nav > div { width: 100% !important; height: auto !important; flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; gap: 12px; padding: 6px 12px; }
     body.d #mainNavbar #nav-vip { position: static !important; width: 36px !important; height: 36px !important; flex-shrink: 0; }
     body.d #mainNavbar nav > div > span { margin-top: 0 !important; padding-bottom: 0 !important; font-size: 12px !important; }
+  
+    /* ===== SIDEBAR HIDE, LOGO, HEADER POLOS (DESKTOP) ===== */
+    .side-logo { display: none; }
+    .hb-btn { display: none; }
+    body.d .side-logo { display: block; width: 150px; max-width: 100%; margin: 4px 0 18px 4px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(212,175,55,0.5)); }
+    body.d #mainNavbar { transition: transform .25s ease, opacity .3s ease; }
+    body.d { transition: padding-left .25s ease; }
+    body.d.nosb { padding-left: 16px; }
+    body.d.nosb #mainNavbar { transform: translateX(-100%); }
+    body.d .hb-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(220,228,240,0.3); background: rgba(255,255,255,0.06); color: #fff; font-size: 16px; cursor: pointer; }
+    body.d .main-header { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; padding: 0; margin-bottom: 16px; }
+    body.d .main-header img, body.d .main-header p { display: none; }
+    body.d .main-header .border-l-2 { border-left: 0; padding-left: 0; }
+    body.d .main-header h1 { text-transform: none !important; font-style: normal !important; font-size: 16px; letter-spacing: 0; }
+    #mainChart { height: 420px; margin-top: 0; }
   </style>
 </head>
 <body class="max-w-md mx-auto relative min-h-screen">
@@ -214,17 +229,25 @@
         </div>
       </div>
 
-      <div class="glass-card p-4 mb-6 flex justify-between items-center relative overflow-hidden">
-        <div class="z-10">
-          <p class="text-sm text-muted mb-1 font-medium">XAUUSD <span class="text-xs text-success bg-emerald-900/30 px-2 py-0.5 rounded ml-1">Live</span></p>
-          <div class="flex flex-col">
-            <span class="text-3xl font-extrabold text-white tracking-tight transition-colors duration-300" id="goldPrice">Memuat...</span>
-            <span class="text-sm font-medium mt-1 text-muted" id="priceChange">0.00 %</span>
+      <div class="glass-card p-4 mb-6">
+        <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+          <div>
+            <p class="text-sm text-muted mb-1 font-medium">XAUUSD <span class="text-xs text-success bg-emerald-900/30 px-2 py-0.5 rounded ml-1">Live</span></p>
+            <div class="flex items-baseline gap-3">
+              <span class="text-3xl font-extrabold text-white tracking-tight transition-colors duration-300" id="goldPrice">Memuat...</span>
+              <span class="text-sm font-medium text-muted" id="priceChange">0.00 %</span>
+            </div>
+          </div>
+          <div class="tab-container" id="tfTabs" style="padding:0">
+            <div class="tab-btn tab-inactive" data-tf="M1">M1</div>
+            <div class="tab-btn tab-inactive" data-tf="M5">M5</div>
+            <div class="tab-btn tab-inactive" data-tf="M15">M15</div>
+            <div class="tab-btn tab-inactive" data-tf="M30">M30</div>
+            <div class="tab-btn tab-inactive" data-tf="H1">H1</div>
+            <div class="tab-btn tab-inactive" data-tf="H4">H4</div>
           </div>
         </div>
-        <div class="w-32 h-16 relative z-10">
-          <canvas id="miniChart"></canvas>
-        </div>
+        <div id="mainChart" class="chart-container"></div>
       </div>
       
       <div class="mb-6">
@@ -295,7 +318,7 @@
         <div class="flex items-center gap-3">
           <img src="logo.png" alt="Logo" class="w-12 h-12 object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]">
           <div class="border-l-2 border-amber-500 pl-3">
-            <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">AKSES</h1>
+            <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">Akses</h1>
             <p class="text-[10px] text-amber-300">Smart Trading • Higher Probability</p>
           </div>
         </div>
@@ -635,7 +658,7 @@
           <div class="flex items-center gap-3">
             <img src="logo.png" alt="Logo" class="w-12 h-12 object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]">
             <div class="border-l-2 border-amber-500 pl-3">
-              <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">VIP ZONE</h1>
+              <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">VIP Zone</h1>
               <p class="text-[10px] text-amber-300">Smart Trading • Higher Probability</p>
             </div>
           </div>
@@ -766,7 +789,7 @@
           <div class="flex items-center gap-3">
             <img src="logo.png" alt="Logo" class="w-12 h-12 object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]">
             <div class="border-l-2 border-amber-500 pl-3">
-              <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">BOOKMAP</h1>
+              <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">Bookmap</h1>
               <p class="text-[10px] text-amber-300">Smart Trading • Higher Probability</p>
             </div>
           </div>
@@ -811,7 +834,7 @@
         <div class="flex items-center gap-3">
           <img src="logo.png" alt="Logo" class="w-12 h-12 object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]">
           <div class="border-l-2 border-amber-500 pl-3">
-            <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">AKUN</h1>
+            <h1 class="text-xl font-extrabold text-white tracking-wider italic uppercase">Akun</h1>
             <p class="text-[10px] text-amber-300">Smart Trading • Higher Probability</p>
           </div>
         </div>
@@ -1026,6 +1049,7 @@
   <!-- NAVBAR BAWAH -->
   <div id="mainNavbar" class="fixed bottom-4 w-full max-w-md flex justify-center z-50 pointer-events-none transition-opacity duration-300">
     <nav class="relative w-[95%] bg-[#0a0a0a]/95 backdrop-blur-xl border border-[#d97706]/30 flex justify-between items-end px-2 pb-2 pt-3 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.8)] pointer-events-auto overflow-visible">
+      <img src="logo.png" alt="Aurion" class="side-logo">
       
       <button onclick="switchView('dashboard', this)" id="nav-dashboard" class="flex flex-col items-center justify-center w-[60px] gap-1 text-white transition-all pb-1">
         <i class="fa-solid fa-house text-lg"></i>
@@ -1167,6 +1191,23 @@
     window.addEventListener('resize', applyMode);
     applyMode();
 
+    // ==========================================
+    // SIDEBAR HIDE (DESKTOP)
+    // ==========================================
+    if (localStorage.getItem('anosb') === '1') document.body.classList.add('nosb');
+    function toggleSidebar() {
+        document.body.classList.toggle('nosb');
+        localStorage.setItem('anosb', document.body.classList.contains('nosb') ? '1' : '0');
+    }
+    document.querySelectorAll('.main-header').forEach(function (h) {
+        const left = h.firstElementChild;
+        if (!left || left.querySelector('.hb-btn')) return;
+        const b = document.createElement('button');
+        b.className = 'hb-btn'; b.innerHTML = '&#9776;';
+        b.addEventListener('click', toggleSidebar);
+        left.insertBefore(b, left.firstChild);
+    });
+
     // DAFTARKAN SERVICE WORKER UNTUK IOS PWA
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -1190,12 +1231,62 @@
     let selectedHeaderPath = "headeradmin.png"; 
     let priceHistory = []; 
 
-    const ctx = document.getElementById('miniChart').getContext('2d');
-    const priceChart = new Chart(ctx, {
-      type: 'line', 
-      data: { labels: [], datasets: [{ data: [], borderColor: '#FCD34D', borderWidth: 2, pointRadius: 0, fill: false, tension: 0.4 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } }, animation: false }
+    // ==========================================
+    // CHART XAUUSD (TradingView widget, OANDA:XAUUSD) + TIMEFRAME
+    // ==========================================
+    const TF_MAP = { M1: '1', M5: '5', M15: '15', M30: '30', H1: '60', H4: '240' };
+    let curTF = localStorage.getItem('atf') || 'M5';
+    if (!TF_MAP[curTF]) curTF = 'M5';
+
+    function loadChart() {
+        const el = document.getElementById('mainChart');
+        if (!el) return;
+        el.innerHTML = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'tradingview-widget-container';
+        wrap.style.cssText = 'height:100%;width:100%';
+        const inner = document.createElement('div');
+        inner.className = 'tradingview-widget-container__widget';
+        inner.style.cssText = 'height:100%;width:100%';
+        wrap.appendChild(inner);
+        const sc = document.createElement('script');
+        sc.type = 'text/javascript';
+        sc.async = true;
+        sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+        sc.innerHTML = JSON.stringify({
+            autosize: true,
+            symbol: 'OANDA:XAUUSD',
+            interval: TF_MAP[curTF],
+            timezone: 'Asia/Jakarta',
+            theme: 'dark',
+            style: '1',
+            locale: 'id',
+            backgroundColor: 'rgba(15, 15, 15, 1)',
+            gridColor: 'rgba(212, 175, 55, 0.06)',
+            hide_top_toolbar: true,
+            hide_side_toolbar: true,
+            allow_symbol_change: false,
+            save_image: false,
+            calendar: false,
+            support_host: 'https://www.tradingview.com'
+        });
+        wrap.appendChild(sc);
+        el.appendChild(wrap);
+    }
+
+    function paintTFTabs() {
+        document.querySelectorAll('#tfTabs .tab-btn').forEach(b => { b.className = 'tab-btn ' + (b.dataset.tf === curTF ? 'tab-active' : 'tab-inactive'); });
+    }
+    document.getElementById('tfTabs').addEventListener('click', function (e) {
+        const b = e.target.closest('.tab-btn');
+        if (!b || b.dataset.tf === curTF) return;
+        curTF = b.dataset.tf;
+        localStorage.setItem('atf', curTF);
+        paintTFTabs();
+        loadChart();
     });
+    paintTFTabs();
+    loadChart();
 
     // ==========================================
     // KONFIGURASI VAPID UNTUK WEB PUSH
@@ -1301,18 +1392,7 @@
           if (chg > 0) document.getElementById('priceChange').className = "text-sm font-medium mt-1 text-success";
           else if (chg < 0) document.getElementById('priceChange').className = "text-sm font-medium mt-1 text-danger";
           
-          priceHistory.push(p); 
-          if(priceHistory.length > 20) priceHistory.shift();
-          
-          priceChart.data.labels = priceHistory.map((_, i) => i); 
-          priceChart.data.datasets[0].data = priceHistory;
-          
-          if(priceHistory.length > 1) {
-            priceChart.options.scales.y.min = Math.min(...priceHistory) - 0.5; 
-            priceChart.options.scales.y.max = Math.max(...priceHistory) + 0.5;
-          }
-          
-          priceChart.update(); 
+           
           previousPrice = p;
         }
       } catch (e) {}
