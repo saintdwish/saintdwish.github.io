@@ -669,11 +669,9 @@
 
         <div class="tab-container mb-6 glass-card">
           <div id="tab-mapping" onclick="switchEATab('MAPPING')" class="tab-btn tab-active">MAPPING</div>
-          <div id="tab-gldn" onclick="switchEATab('GLDN')" class="tab-btn tab-inactive">GOLDEN</div>
-          <div id="tab-msp" onclick="switchEATab('MSP')" class="tab-btn tab-inactive">MSP</div>
-          <div id="tab-ict" onclick="switchEATab('ICT')" class="tab-btn tab-inactive">ICT</div>
-          <div id="tab-navigator" onclick="switchEATab('NAVIGATOR')" class="tab-btn tab-inactive">NAVIGATOR</div>
-          <div id="tab-sk" onclick="switchEATab('SK')" class="tab-btn tab-inactive">SK METHODE</div>
+          <div id="tab-scalping" onclick="switchEATab('SCALPING')" class="tab-btn tab-inactive">SCALPING</div>
+          <div id="tab-intraday" onclick="switchEATab('INTRADAY')" class="tab-btn tab-inactive">INTRADAY</div>
+          <div id="tab-swing" onclick="switchEATab('SWING')" class="tab-btn tab-inactive">SWING</div>
         </div>
 
         <div id="mapping-content" class="block">
@@ -720,52 +718,8 @@
           </div>
         </div>
 
-        <div id="signal-content" class="hidden">
-          <div class="mb-6">
-            <h2 class="text-[13px] text-white mb-3 font-bold uppercase tracking-widest border-l-2 border-amber-500 pl-2">SEDANG RUNNING</h2>
-            <div class="flex flex-col gap-3" id="vip-running-list"><p class="text-sm text-muted pl-2">Tidak ada posisi running.</p></div>
-          </div>
-          <div class="mb-6">
-            <h2 class="text-[13px] text-white mb-3 font-bold uppercase tracking-widest border-l-2 border-amber-500 pl-2">WAITING</h2>
-            <div class="flex flex-col gap-2" id="vip-waiting-list"><p class="text-sm text-muted pl-2">Tidak ada sinyal waiting.</p></div>
-          </div>
-          <div class="mb-6">
-            <h3 class="text-xs font-bold text-white mb-2 tracking-wide uppercase">RISK MANAGEMENT</h3>
-            <ol class="text-sm text-muted space-y-1 font-medium pl-1">
-              <li>1. Use proper lot sizing.</li>
-              <li>2. Maintain disciplined risk management.</li>
-              <li>3. Avoid entering outside the specified entry area.</li>
-              <li>4. Do not chase price if the setup is missed.</li>
-            </ol>
-          </div>
-          <div class="glass-card p-5 mb-6 border border-amber-900/50 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
-            <h3 class="text-md text-white mb-4 tracking-widest font-bold uppercase">DAILY RECAP</h3>
-            <div class="grid grid-cols-3 gap-2 mb-6">
-              <div class="glass-card-inner p-3 text-center flex flex-col items-center justify-center">
-                <i class="fa-solid fa-chart-line text-amber-400 text-lg mb-1"></i>
-                <p class="text-[10px] text-muted mb-1 uppercase font-bold">PROFIT</p>
-                <p class="text-sm font-extrabold text-success" id="vip-day-profit">+0 PIPS</p>
-              </div>
-              <div class="glass-card-inner p-3 text-center flex flex-col items-center justify-center">
-                <i class="fa-solid fa-arrow-trend-down text-red-400 text-lg mb-1"></i>
-                <p class="text-[10px] text-muted mb-1 uppercase font-bold">STOP LOSE</p>
-                <p class="text-sm font-extrabold text-danger" id="vip-day-sl">-0 PIPS</p>
-              </div>
-              <div class="glass-card-inner p-3 text-center flex flex-col items-center justify-center">
-                <i class="fa-solid fa-calculator text-gray-300 text-lg mb-1"></i>
-                <p class="text-[10px] text-muted mb-1 uppercase font-bold">TOTAL</p>
-                <p class="text-sm font-extrabold text-white" id="vip-day-total">+0 PIPS</p>
-              </div>
-            </div>
-            <div class="flex justify-between items-center text-sm text-gray-300 border-b border-[#d97706]/30 pb-2 mb-2 font-semibold">
-              <div class="w-1/2">Daily Recap</div>
-              <div class="w-1/4 text-right">Profit</div>
-              <div class="w-1/4 text-right">SL</div>
-            </div>
-            <div class="flex flex-col gap-2" id="vip-daily-table-list"></div>
-          </div>
-          <button class="w-full text-center text-xs text-muted hover:text-white transition mb-8 uppercase tracking-widest">Lihat Semua Riwayat <i class="fa-solid fa-chevron-right ml-1"></i></button>
-        </div>
+        <!-- Panel SCALPING / INTRADAY / SWING dipasang oleh teknikal-ui.js setelah elemen ini -->
+        <div id="signal-content" class="hidden"></div>
       </div>
 
       <div id="vip-lock-overlay" class="hidden absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#000000]/80 backdrop-blur-sm rounded-xl">
@@ -1080,7 +1034,7 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL 1: DAFTAR PENGUMUMAN (GAMBAR 2)      -->
+  <!-- MODAL 1: DAFTAR PENGUMUMAN                 -->
   <!-- ========================================== -->
   <div id="announcementListModal" class="modal-announcement">
     <div class="announcement-card">
@@ -1098,7 +1052,7 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL 2: DETAIL PENGUMUMAN (GAMBAR 3)      -->
+  <!-- MODAL 2: DETAIL PENGUMUMAN                 -->
   <!-- ========================================== -->
   <div id="announcementDetailModal" class="modal-announcement">
     <div class="announcement-card" style="background: url('bg.png') center/cover no-repeat, #0a0a0a;">
@@ -1434,7 +1388,6 @@
 
     function renderAllViews() { 
         renderDashboardCombined(); 
-        renderVIP(); 
         renderMapping(); 
         renderAlerts(); 
         renderBias(); 
@@ -1547,7 +1500,10 @@
             }
             
             let sourceBadge = ''; 
-            if (s.source === 'SDW GLDN') sourceBadge = '<span class="text-[9px] border border-yellow-700 text-yellow-500 px-1 rounded ml-1">GLDN</span>'; 
+            if (s.source === 'SCALPING') sourceBadge = '<span class="text-[9px] border border-amber-600 text-amber-300 px-1 rounded ml-1">SCALP</span>';
+            else if (s.source === 'INTRADAY') sourceBadge = '<span class="text-[9px] border border-amber-600 text-amber-300 px-1 rounded ml-1">INTRA</span>';
+            else if (s.source === 'SWING') sourceBadge = '<span class="text-[9px] border border-amber-600 text-amber-300 px-1 rounded ml-1">SWING</span>';
+            else if (s.source === 'SDW GLDN') sourceBadge = '<span class="text-[9px] border border-yellow-700 text-yellow-500 px-1 rounded ml-1">GLDN</span>'; 
             else if (s.source === 'SDW Navigator') sourceBadge = '<span class="text-[9px] border border-amber-700 text-amber-400 px-1 rounded ml-1">NAV</span>'; 
             else if (s.source === 'SDW SK') sourceBadge = '<span class="text-[9px] border border-purple-700 text-purple-400 px-1 rounded ml-1">SK</span>'; 
             else if (s.source === 'SDW ICT') sourceBadge = '<span class="text-[9px] border border-green-700 text-green-400 px-1 rounded ml-1">ICT</span>'; 
@@ -1585,14 +1541,14 @@
 
     function switchEATab(source) {
       currentEATab = source;
-      const tabs = ['mapping', 'gldn', 'msp', 'ict', 'navigator', 'sk'];
+      const tabs = ['mapping', 'scalping', 'intraday', 'swing'];
       
       tabs.forEach(t => { 
           const el = document.getElementById('tab-' + t); 
           if(el) el.className = `tab-btn tab-inactive`; 
       });
       
-      const activeMap = { 'MAPPING':'mapping', 'GLDN':'gldn', 'MSP':'msp', 'ICT':'ict', 'NAVIGATOR':'navigator', 'SK':'sk' };
+      const activeMap = { 'MAPPING':'mapping', 'SCALPING':'scalping', 'INTRADAY':'intraday', 'SWING':'swing' };
       const activeEl = document.getElementById('tab-' + activeMap[source]); 
       if(activeEl) activeEl.className = `tab-btn tab-active`;
       
@@ -1605,7 +1561,6 @@
       } else { 
           document.getElementById('mapping-content').classList.add('hidden'); 
           document.getElementById('signal-content').classList.remove('hidden'); 
-          renderVIP(); 
       }
     }
 
@@ -1629,128 +1584,6 @@
         } else { 
             document.getElementById('mapping-image-container').innerHTML = '<p class="text-xs text-muted text-center px-4">Screenshot tidak tersedia.</p>'; 
         }
-    }
-
-    function renderVIP() {
-      let runningHTML = "", waitingHTML = "", dailyTableHTML = "", vipDayProfit = 0, vipDayLoss = 0; 
-      const startOfDay = new Date(); startOfDay.setHours(0,0,0,0);
-      
-      let filterSource = currentEATab; 
-      if(currentEATab === 'GLDN') filterSource = 'SDW GLDN'; 
-      else if(currentEATab === 'NAVIGATOR') filterSource = 'SDW Navigator'; 
-      else if(currentEATab === 'SK') filterSource = 'SDW SK'; 
-      else if(currentEATab === 'ICT') filterSource = 'SDW ICT'; 
-      else if(currentEATab === 'MSP') filterSource = 'MSP';
-      
-      const filteredSignals = globalSignals.filter(s => s.source === filterSource); 
-      let tableCount = 0;
-
-      filteredSignals.forEach(s => {
-        const isBuy = s.arah === 'BUY'; 
-        const barColor = isBuy ? 'text-success' : 'text-danger'; 
-        const textColor = isBuy ? 'text-success' : 'text-danger'; 
-        const basePips = Math.abs(parseFloat(s.tp1) - parseFloat(s.entry)) * 10; 
-        
-        let finalPips = 0; 
-        let isProfit = false;
-        
-        if (s.status.startsWith('TP')) { 
-            let tpNum = parseInt(s.status.replace('TP', '')); 
-            if (!isNaN(tpNum)) { finalPips = basePips * tpNum; isProfit = true; } 
-        } else if (s.status.startsWith('BE')) { 
-            let beNum = parseInt(s.status.replace('BE', '')); 
-            if (!isNaN(beNum)) { finalPips = basePips * beNum; isProfit = true; } 
-        } else if (s.status === 'SL') { 
-            finalPips = -basePips; 
-        }
-
-        if (s.status.includes('TP') || s.status === 'SL' || s.status.startsWith('BE')) {
-          if (new Date(s.waktu) >= startOfDay) {
-            isProfit ? vipDayProfit += finalPips : vipDayLoss += Math.abs(finalPips);
-            if (tableCount < 3) { 
-                let resCol = s.status === 'SL' ? 'text-danger' : 'text-success'; 
-                let val = finalPips > 0 ? `+${finalPips}` : `${finalPips}`; 
-                let statusText = s.status; 
-                if(s.status.startsWith('BE')) statusText = 'TP' + s.status.replace('BE','') + ' (BE)'; 
-                dailyTableHTML += `
-                <div class="flex justify-between items-center text-sm py-2 border-b border-[#d97706]/20">
-                    <div class="w-1/2 text-gray-300">${tableCount+1}. ${s.arah} Limit ${s.entry}</div>
-                    <div class="w-1/4 text-right ${resCol}">${val} PIPS</div>
-                    <div class="w-1/4 text-right text-gray-300">${statusText}</div>
-                </div>`; 
-                tableCount++; 
-            }
-          }
-        }
-
-        if (s.status === 'RUNNING') {
-          const isTP1 = ['TP1', 'TP2', 'TP3', 'TP4'].includes(s.status); 
-          const isTP2 = ['TP2', 'TP3', 'TP4'].includes(s.status); 
-          const isTP3 = ['TP3', 'TP4'].includes(s.status); 
-          const isTP4 = ['TP4'].includes(s.status); 
-          const check = '<i class="fa-solid fa-check text-success text-sm ml-2"></i>'; 
-          const cardBg = isBuy ? 'card-running-buy' : 'card-running-sell';
-          
-          runningHTML += `
-            <div class="glass-card p-4 mb-3 ${cardBg}">
-              <div class="flex justify-between items-start mb-2">
-                <div class="flex items-start gap-2">
-                  <span class="${barColor} text-lg leading-none mt-1">│</span>
-                  <div>
-                    <p class="${textColor} font-bold text-[15px]">${s.arah} <span class="text-white font-normal text-sm">Limit ${s.entry}</span></p>
-                    <p class="text-danger font-bold text-xs mt-1">STOP LOSS (SL) : ${s.sl}</p>
-                  </div>
-                </div>
-                <div class="text-right text-[10px]">
-                  <p class="text-gray-300 font-semibold mb-1"><span class="text-red-400">🎯</span> TAKE <span class="text-green-400">PROFIT</span></p>
-                  <p class="text-gray-200">🎖 TP 1: ${s.tp1} ${isTP1 ? check : ''}</p>
-                  <p class="text-gray-200">🎖 TP 2: ${s.tp2} ${isTP2 ? check : ''}</p>
-                  <p class="text-gray-200">🎖 TP 3: ${s.tp3} ${isTP3 ? check : ''}</p>
-                  ${s.tp4 != "0" && s.tp4 != "0.0" ? `<p class="text-gray-200">🏆 TP 4: ${s.tp4} ${isTP4 ? check : ''}</p>` : ''}
-                </div>
-              </div>
-              <ul class="text-[10px] text-gray-400 space-y-1 border-t border-[#d97706]/20 pt-2 mt-2">
-                <li>• Setup masih sesuai dengan analisa awal.</li>
-                <li>• Jaga emosi dan tetap patuhi plan.</li>
-                <li>• Bagi yang belum entry, tunggu harga masuk.</li>
-              </ul>
-            </div>`;
-        } else if (s.status === 'WAITING') {
-          waitingHTML += `
-            <div class="glass-card overflow-hidden mb-2">
-              <div class="card-header p-3 flex justify-between items-center" onclick="toggleAccordion(this)">
-                <div class="flex items-center gap-2">
-                  <span class="${barColor} text-lg leading-none mt-0.5">│</span>
-                  <span class="${textColor} font-bold text-[15px]">${s.arah} <span class="text-white font-normal text-sm">Limit ${s.entry}</span></span>
-                </div>
-                <span class="badge-high-risk uppercase tracking-wider">HIGH RISK</span>
-              </div>
-              <div class="card-detail px-3 pb-3">
-                <div class="pt-3 border-t border-[#d97706]/20 flex justify-between items-start">
-                  <div><p class="text-danger font-bold text-xs"><span class="text-danger">⚠</span> STOP LOSS (SL) : ${s.sl}</p></div>
-                  <div class="text-right text-[10px]">
-                    <p class="text-gray-300 font-semibold mb-1"><span class="text-red-400">🎯</span> TAKE <span class="text-green-400">PROFIT</span></p>
-                    <p class="text-gray-200">🎖 TP 1: ${s.tp1}</p>
-                    <p class="text-gray-200">🎖 TP 2: ${s.tp2}</p>
-                    <p class="text-gray-200">🎖 TP 3: ${s.tp3}</p>
-                    ${s.tp4 != "0" && s.tp4 != "0.0" ? `<p class="text-gray-200">🏆 TP 4: ${s.tp4}</p>` : ''}
-                  </div>
-                </div>
-                <div id="chart-container-${s.id}" class="chart-container"></div>
-              </div>
-            </div>`;
-        }
-      });
-      
-      document.getElementById('vip-running-list').innerHTML = runningHTML || '<p class="text-sm text-muted pl-2">Tidak ada posisi running.</p>'; 
-      document.getElementById('vip-waiting-list').innerHTML = waitingHTML || '<p class="text-sm text-muted pl-2">Tidak ada sinyal waiting.</p>';
-      
-      document.getElementById('vip-day-profit').innerText = `+${vipDayProfit} PIPS`; 
-      document.getElementById('vip-day-sl').innerText = `-${vipDayLoss} PIPS`; 
-      document.getElementById('vip-day-total').innerText = (vipDayProfit - vipDayLoss >= 0 ? '+' : '') + (vipDayProfit - vipDayLoss) + ' PIPS';
-      
-      if (dailyTableHTML === "") dailyTableHTML = '<p class="text-xs text-muted py-2">Belum ada riwayat hari ini.</p>'; 
-      document.getElementById('vip-daily-table-list').innerHTML = dailyTableHTML;
     }
 
     function toggleAccordion(headerElement) {
