@@ -1379,6 +1379,8 @@
 
     let previousPrice = 0;
     async function fetchLivePrice() {
+      // cadangan saja: dipakai kalau WebSocket Teknikal sedang tidak mengirim data
+      if (window.AurionTK && window.AurionTK.priceIsLive()) return;
       try {
         const res = await fetch(API_URL_PRICE); 
         const data = await res.json();
@@ -1504,7 +1506,9 @@
       const startOfDay = new Date(now); startOfDay.setHours(0,0,0,0); 
       let count = 0;
 
-      globalSignals.forEach(s => {
+      const allSignals = (window.AurionTK ? window.AurionTK.recapItems() : []).concat(globalSignals)
+          .sort((a, b) => (new Date(b.waktu) - new Date(a.waktu)) || 0);
+      allSignals.forEach(s => {
         const isBuy = s.arah === 'BUY'; 
         const basePips = Math.abs(parseFloat(s.tp1) - parseFloat(s.entry)) * 10; 
         
@@ -1520,6 +1524,7 @@
         } else if (s.status === 'SL') { 
             finalPips = -basePips; 
         }
+        if (s.pips !== undefined) { finalPips = s.pips; isProfit = s.pips > 0; }
 
         if (s.status.includes('TP') || s.status === 'SL' || s.status.startsWith('BE')) {
           const sigDate = new Date(s.waktu);
@@ -2126,5 +2131,6 @@
         window.location.href = "login.html"; 
     }
   </script>
+  <script src="teknikal-ui.js"></script>
 </body>
 </html>
