@@ -1,12 +1,13 @@
 // VIP Zone AURION: pair + TF + Scalping/Intraday/Swing (hasil dalam R). Dimuat SETELAH teknikal-ui.js.
 (function () {
-  const API = 'https://aurionprime.duckdns.org';
+  const API = 'https://appeasing-rental-compacter.ngrok-free.dev';
+  const NGH = { 'ngrok-skip-browser-warning': 'true' };
   const PAIRS = ['XAUUSD', 'NASDAQ'], TFS = ['5', '15'];
   const MODE = { SCALPING: 'Scalping', INTRADAY: 'Intraday', SWING: 'Swing' };
   let pair = localStorage.getItem('avip_pair'), tf = localStorage.getItem('avip_tf');
   if (!PAIRS.includes(pair)) pair = 'XAUUSD';
   if (!TFS.includes(tf)) tf = '5';
-  let tab = 'MAPPING', data = null, ok = true, timer = null, lvOpen = false;
+  let tab = 'MAPPING', data = null, ok = true, lvOpen = false;
 
   const view = document.getElementById('view-vip');
   const sc = document.getElementById('signal-content');
@@ -91,20 +92,20 @@
     sc.innerHTML = body;
   }
 
-  async function load() {
-    if (!MODE[tab]) return;
-    const key = pair + tf + tab;
-    let next = data, good = true;
-    try {
-      const r = await fetch(`${API}/signals?pair=${pair}&tf=${tf}&mode=${MODE[tab]}`, { headers: { Authorization: 'Bearer ' + localStorage.getItem('sdw_token') } });
-      next = r.status === 401 || r.status === 403 ? { denied: true } : await r.json();
-    } catch (e) { good = false; }
-    if (key !== pair + tf + tab) return;
-    ok = good; data = next; render();
+  let ws = null, retry = 1000;
+  const curKey = () => pair + '|' + tf + '|' + MODE[tab];
+  function sendSub() {
+    if (ws && ws.readyState === 1 && MODE[tab]) ws.send(JSON.stringify({ type: 'auth', token: localStorage.getItem('sdw_token'), pair, tf, mode: MODE[tab] }));
   }
-  function poll() {
-    clearInterval(timer);
-    if (MODE[tab]) timer = setInterval(() => { if (!view.classList.contains('hidden')) load(); }, 5000);
+  function connect() {
+    ws = new WebSocket(API.replace(/^http/, 'ws') + '/ws');
+    ws.onopen = () => { retry = 1000; ok = true; sendSub(); };
+    ws.onmessage = (e) => {
+      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.type === 'denied') { data = { denied: true }; ok = true; render(); }
+      else if (m.type === 'data' && MODE[tab] && m.key === curKey()) { data = m.data; ok = true; render(); }
+    };
+    ws.onclose = () => { ok = false; render(); setTimeout(connect, retry); retry = Math.min(retry * 2, 30000); };
   }
 
   const prev = window.switchEATab;
@@ -116,10 +117,11 @@
       document.getElementById('mapping-content').classList.add('hidden');
       sc.classList.remove('hidden');
       sc.innerHTML = '<p class="text-sm text-muted text-center py-10">Mapping NASDAQ belum tersedia.</p>';
-    } else if (MODE[source]) { render(); load(); }
-    paint(); poll();
+    } else if (MODE[source]) { render(); sendSub(); }
+    paint();
   };
   paint();
+  connect();
 
   // Notifikasi: kunci VAPID diambil dari server baru, jadi tidak perlu diedit di dashboard.html
   window.requestNotifPermission = async function (toggle) {
@@ -128,16 +130,16 @@
       const reg = await navigator.serviceWorker.ready;
       if (!toggle.checked) {
         const s = await reg.pushManager.getSubscription();
-        if (s) { await fetch(url + '/unsubscribe', { method: 'POST', body: JSON.stringify({ endpoint: s.endpoint }) }); await s.unsubscribe(); }
+        if (s) { await fetch(url + '/unsubscribe', { method: 'POST', headers: NGH, body: JSON.stringify({ endpoint: s.endpoint }) }); await s.unsubscribe(); }
         return;
       }
       if (!('PushManager' in window)) throw new Error('Di iPhone, buka lewat Add to Home Screen dulu.');
       if ((await Notification.requestPermission()) !== 'granted') throw new Error('Izin notifikasi ditolak.');
-      const { key } = await (await fetch(url + '/vapid-public-key')).json();
+      const { key } = await (await fetch(url + '/vapid-public-key', { headers: NGH })).json();
       const old = await reg.pushManager.getSubscription();
       if (old) await old.unsubscribe();
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(key) });
-      const r = await fetch(url + '/subscribe', { method: 'POST', body: JSON.stringify({ token, sub }) });
+      const r = await fetch(url + '/subscribe', { method: 'POST', headers: NGH, body: JSON.stringify({ token, sub }) });
       if (!r.ok) throw new Error('Akun belum VIP atau server tidak merespons.');
     } catch (e) {
       toggle.checked = false;
