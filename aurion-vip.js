@@ -147,3 +147,6 @@
     }
   };
 })();
+
+// Memuat menu Script (khusus admin)
+(function () { const s = document.createElement('script'); s.src = 'aurion-script.js'; document.body.appendChild(s); })();
